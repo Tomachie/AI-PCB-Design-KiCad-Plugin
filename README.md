@@ -80,8 +80,10 @@ Preferences → Schematic Editor → Toolbars → *Top main* → drag
 4. On the first run only, a dialog asks for the email address the results go
    to, and links to the
    [Confidential Disclosure Agreement and Privacy Policy](https://tomachie.com/en/schematic-design-review-cda.html).
-5. It uploads the zip over HTTPS to `https://tomachie.com/stage` and opens the
-   page the server returns in your browser.
+5. It uploads the zip over HTTPS to `https://tomachie.com/stage`, with the
+   plugin's version number and platform (Windows or Linux), and opens the
+   page the server returns in your browser. When a newer plugin is out, that
+   page is the plugin's download page.
 
 **Nothing is analysed until you press Analyze on that page.** A staged upload
 that is not submitted is deleted after two hours. The server is the only place

@@ -1338,6 +1338,14 @@ static std::string stageArchive(const Config& cfg, const std::wstring& zipPath,
         body += "Content-Disposition: form-data; name=\"lang\"\r\n\r\n";
         body += lang + "\r\n";
     }
+    // Which plugin this is, so the website can say when a newer one is out:
+    // KiCad offers no update for a package installed from a file.
+    body += "--" + bnd + "\r\n";
+    body += "Content-Disposition: form-data; name=\"plugin_version\"\r\n\r\n";
+    body += std::string(TWEB_VERSION) + "\r\n";
+    body += "--" + bnd + "\r\n";
+    body += "Content-Disposition: form-data; name=\"plugin_platform\"\r\n\r\n";
+    body += "windows\r\n";
     body += "--" + bnd + "\r\n";
     body += "Content-Disposition: form-data; name=\"schematic\"; filename=\"" + zipName + "\"\r\n";
     body += "Content-Type: application/zip\r\n\r\n";
