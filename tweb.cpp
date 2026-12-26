@@ -1366,7 +1366,7 @@ static std::string stageArchive(const Config& cfg, const std::wstring& zipPath,
     }
     bool secure = (uc.nScheme == INTERNET_SCHEME_HTTPS);
 
-    HINTERNET ses = WinHttpOpen(L"tweb/1.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+    HINTERNET ses = WinHttpOpen(L"tweb/" TWEB_VERSION_W, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
                                 WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!ses) { why = "WinHttpOpen failed"; return std::string(); }
     WinHttpSetTimeouts(ses, 10000, 10000, 30000, 120000);

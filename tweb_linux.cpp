@@ -1440,6 +1440,10 @@ static std::string stageArchive(const Config& cfg, const std::string& zipPath,
     args.push_back("10");
     args.push_back("-m");
     args.push_back("150");
+    // The website knows the plugin by this name; up to 1.3.2 the Linux client
+    // went out under curl's own.
+    args.push_back("-A");
+    args.push_back("tweb/" TWEB_VERSION);
     args.push_back("-X");
     args.push_back("POST");
     // --form-string: with -F a value starting with '@' or '<' is read as a file.
