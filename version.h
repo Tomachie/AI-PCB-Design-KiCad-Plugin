@@ -6,5 +6,5 @@
 
 #define TWEB_VERSION_MAJOR 1
 #define TWEB_VERSION_MINOR 3
-#define TWEB_VERSION_PATCH 2
-#define TWEB_VERSION       "1.3.2"
+#define TWEB_VERSION_PATCH 3
+#define TWEB_VERSION       "1.3.3"

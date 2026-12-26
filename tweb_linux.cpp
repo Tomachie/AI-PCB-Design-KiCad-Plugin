@@ -647,7 +647,9 @@ static std::vector<ZipEntry> collectProjectFiles(const std::string& projDirUtf8,
         }
     }
 
-    // Project-level files, top level only: .kicad_pro and .kicad_dru
+    // Project-level files, top level only: .kicad_pro, .kicad_dru and
+    // fp-lib-table, KiCad's list of the project's own footprint libraries.
+    // Tomachie adds the library of its test points to that list.
     try
     {
         for (const auto& de : fs::directory_iterator(fs::path(projDir)))
@@ -657,7 +659,8 @@ static std::vector<ZipEntry> collectProjectFiles(const std::string& projDirUtf8,
                 continue;
             std::string nm = lower(de.path().filename().string());
             bool want = (nm.size() > 10 && nm.compare(nm.size() - 10, 10, ".kicad_pro") == 0)
-                     || (nm.size() > 10 && nm.compare(nm.size() - 10, 10, ".kicad_dru") == 0);
+                     || (nm.size() > 10 && nm.compare(nm.size() - 10, 10, ".kicad_dru") == 0)
+                     || nm == "fp-lib-table";
             if (!want)
                 continue;
             std::string full = canonical(de.path().string());

@@ -610,7 +610,9 @@ static std::vector<ZipEntry> collectProjectFiles(const std::string& projDirUtf8,
         }
     }
 
-    // Project-level files, top level only: .kicad_pro and .kicad_dru
+    // Project-level files, top level only: .kicad_pro, .kicad_dru and
+    // fp-lib-table, KiCad's list of the project's own footprint libraries.
+    // Tomachie adds the library of its test points to that list.
     WIN32_FIND_DATAW fd;
     std::wstring pattern = projDir + L"\\*";
     HANDLE h = FindFirstFileW(pattern.c_str(), &fd);
@@ -622,7 +624,8 @@ static std::vector<ZipEntry> collectProjectFiles(const std::string& projDirUtf8,
                 continue;
             std::wstring nm = lowerW(fd.cFileName);
             bool want = (nm.size() > 10 && nm.compare(nm.size() - 10, 10, L".kicad_pro") == 0)
-                     || (nm.size() > 10 && nm.compare(nm.size() - 10, 10, L".kicad_dru") == 0);
+                     || (nm.size() > 10 && nm.compare(nm.size() - 10, 10, L".kicad_dru") == 0)
+                     || nm == L"fp-lib-table";
             if (!want)
                 continue;
             std::wstring full = projDir + L"\\" + fd.cFileName;

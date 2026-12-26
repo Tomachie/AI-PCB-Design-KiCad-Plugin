@@ -73,8 +73,9 @@ Preferences → Schematic Editor → Toolbars → *Top main* → drag
 2. It finds the project file in KiCad's list of open projects and follows the
    sheet hierarchy from the root sheet.
 3. It zips **only** the schematic sheets the design references (`.kicad_sch`),
-   the project file (`.kicad_pro`) and the design rules (`.kicad_dru`). No PCB
-   layout, Gerbers, 3D models, backups, `.history` or other files in the
+   the project file (`.kicad_pro`), the design rules (`.kicad_dru`) and the
+   list of the project's own footprint libraries (`fp-lib-table`: their names
+   and folder paths, not the footprints). No PCB layout, Gerbers, 3D models, backups, `.history` or other files in the
    folder.
 4. On the first run only, a dialog asks for the email address the results go
    to, and links to the
